@@ -1,19 +1,54 @@
-# Required AI conversation exports
+# FileSure — AI Conversation Documentation
 
-The hackathon submission requires the full, unedited AI conversations used for this task.
+## Project Information
 
-Place the original Markdown exports of every relevant conversation in this folder. Include both your complete prompts and the AI's complete replies. Do not summarise, rewrite, reconstruct or fabricate transcripts.
+**Project Name:** FileSure — CIN & LLPIN Checker
 
-Suggested filenames (rename to match the actual exports):
+**Purpose:** A browser-based application for validating and decoding Indian Corporate Identity Numbers (CINs) and Limited Liability Partnership Identification Numbers (LLPINs).
 
-- `chatgpt-project-planning.md`
-- `chatgpt-code-review-and-debugging.md`
-- `chatgpt-testing-and-deployment.md`
+## AI Tool Used
 
-Before submission:
+- ChatGPT by OpenAI
 
-1. Export the actual conversation using the method requested by the organisers.
-2. Open each `.md` file and confirm that your own messages and the full replies are present.
-3. Include the corresponding share links in the FileSure submission form.
+## Areas Where AI Assistance Was Used
 
-This folder currently contains instructions only. The actual conversation exports must be added by the project owner; they cannot be generated from a summary.
+ChatGPT was used as an assistance tool during different stages of project development, including:
+
+1. **Project Planning**
+   - Understanding the project requirements.
+   - Planning the application structure and features.
+   - Identifying the validation and decoding requirements.
+
+2. **Development Assistance**
+   - Assistance with HTML, CSS and JavaScript.
+   - Implementing CIN and LLPIN validation.
+   - Implementing identifier decoding.
+   - Developing bulk input processing and result display.
+
+3. **Debugging and Improvements**
+   - Identifying and correcting errors.
+   - Improving validation messages.
+   - Implementing search, filters and pagination.
+   - Improving the CSV export functionality.
+
+4. **Testing**
+   - Preparing sample test cases.
+   - Running automated tests.
+   - Checking the application's functionality.
+
+5. **GitHub and Deployment**
+   - Assistance with Git and GitHub commands.
+   - Uploading the project to GitHub.
+   - Publishing the application using GitHub Pages.
+
+## Original Conversation Records
+
+The complete, unedited ChatGPT conversation exports are being prepared from the original ChatGPT data export.
+
+The data export request has been submitted, and the download link is awaited.
+
+**Note:** This document describes the areas of AI assistance. It is not an original conversation transcript. The actual conversation exports and share links will be provided separately as required by the hackathon organisers.
+
+## Verification
+
+All conversation records included in the final submission will be genuine records of the actual AI interactions used during project development.

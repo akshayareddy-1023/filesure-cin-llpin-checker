@@ -1,114 +1,203 @@
 # FileSure — CIN & LLPIN Checker
 
-A responsive, browser-based bulk checker for Indian Corporate Identity Numbers (CINs) and Limited Liability Partnership Identification Numbers (LLPINs). Paste one identifier per line to validate its structure and decode the information encoded in it.
+A responsive, browser-based bulk checker for Indian Corporate Identity Numbers (CINs) and Limited Liability Partnership Identification Numbers (LLPINs). FileSure validates identifier formats, decodes available information and explains errors through a simple, user-friendly interface.
 
-## Problem this project addresses
+## Live Application
 
-People working with Indian company and LLP identifiers need a quick way to check whether an entered identifier follows the expected format and understand the fields encoded in it. This tool processes multiple entries in one batch and explains validation errors rather than returning only a pass/fail result.
+**Live Website:** https://akshayareddy-1023.github.io/FileSure-CIN-LLPIN-Checker/
 
-## Features
+**GitHub Repository:** https://github.com/akshayareddy-1023/FileSure-CIN-LLPIN-Checker
 
+## Project Overview
+
+People working with Indian company and LLP registration identifiers need a convenient way to check whether an entered CIN or LLPIN follows the expected structure.
+
+FileSure addresses this need by allowing users to validate multiple identifiers in one batch, understand the information encoded in them and identify formatting errors.
+
+The application runs entirely in the browser and does not require an account, backend server or API key.
+
+## Key Features
+
+### 1. CIN Validation
+- Validates the expected 21-character CIN structure.
+- Checks the listing indicator, industry code, state code, incorporation year, company-type code and ROC registration number.
+- Provides detailed format error messages.
+
+### 2. LLPIN Validation
+- Validates the expected `AAA-1234` format.
+- Checks alphabetic series, hyphen placement and numeric serial characters.
+- Displays the available series and serial information.
+
+### 3. Bulk Checking
 - Accepts multiple CINs and LLPINs, one per line.
-- Ignores blank lines in the input.
-- Normalises lowercase letters to uppercase for checking while retaining the original input in results.
-- Validates the expected CIN structure (21 characters).
-- Decodes CIN listing indicator, industry code, state/UT code, incorporation year, company-type code and ROC registration number.
-- Validates LLPIN in `AAA-1234` format and displays its series and serial segment.
-- Explains format errors by field/character position.
-- Detects duplicate entries without silently removing them.
-- Provides result summaries, search, validity filtering and pagination.
-- Exports the processed batch, including errors and warnings, to CSV.
-- Runs entirely in the browser; no account, backend or API key is required.
+- Ignores blank lines.
+- Processes multiple entries together.
+- Normalises lowercase letters to uppercase for validation while retaining the original input in results.
 
-## Important scope and limitations
+### 4. Identifier Decoding
+- Decodes available CIN segments.
+- Displays the LLPIN series and serial segment.
+- Identifies fields that are not encoded instead of guessing their values.
 
-**This application performs structural format validation and decoding only.** A format-valid CIN or LLPIN is not proof that the identifier exists in the Ministry of Corporate Affairs (MCA) registry, and this tool does not confirm whether an entity is currently active, struck off or otherwise in a particular legal status. Those checks require authoritative MCA master-data verification.
+### 5. Result Management
+- Displays validation summaries.
+- Detects duplicate entries.
+- Provides search functionality.
+- Supports validity-based filtering.
+- Displays results using pagination.
+- Includes a Clear All option.
 
-Some code dictionaries can contain historical/legacy values and may need maintenance as official conventions change. If a state or company-type code has the expected character structure but is not in the built-in dictionary, the application reports a warning and preserves the unknown code. It does not treat an unfamiliar dictionary value alone as proof that the identifier's structure is invalid.
+### 6. CSV Export
+- Downloads processed results as a CSV file.
+- Includes validation results, errors and warnings.
+- Helps users retain and review their checked entries.
 
-LLPIN does not encode a company's listing status, state or incorporation year. The application therefore labels these fields as not encoded/not applicable instead of guessing them.
+### 7. User Interface
+- Responsive browser-based interface.
+- Clear result presentation.
+- User-friendly input and validation messages.
+- No login or registration required.
 
-## Project structure
+## Application Screenshots
 
-```text
-filesure-cin-llpin-checker/
-├── index.html
-├── css/
-│   └── style.css
-├── js/
-│   ├── cin-validator.js
-│   ├── llpin-validator.js
-│   ├── decoder.js
-│   └── main.js
-├── tests/
-│   └── validation.test.js
-├── ai-chats/
-│   └── README.md
-├── .gitignore
-├── package.json
-└── README.md
-```
+### Homepage
 
-## Run locally
+![FileSure Homepage](screenshots/01-homepage.png)
 
-1. Download or clone this repository.
-2. Open `index.html` in a modern browser, or use a local static server such as the VS Code Live Server extension.
-3. Paste one CIN or LLPIN per line and select **Check registration numbers**.
+### Successful Validation
 
-No build step or dependency installation is required to run the website.
+![Successful Validation](screenshots/02-successful-validation.png)
 
-## Run automated tests
+### Invalid Validation
 
-Requires Node.js 18 or later.
+![Invalid Validation](screenshots/03-invalid-validation.png)
 
-```bash
-npm test
-```
+### CSV Export
 
-Or run the test file directly:
+![CSV Export](screenshots/04-csv-export.png)
 
-```bash
-node --test tests/validation.test.js
-```
+## CIN Structure
 
-The current automated suite covers the example CIN in the task brief, CIN field decoding, lowercase normalisation, incorrect CIN length, unknown state/company-type dictionary codes, LLPIN format, lowercase LLPIN normalisation, missing hyphen, non-numeric serial characters and the LLPIN fields that are not encoded.
+A Corporate Identity Number (CIN) follows a 21-character structure.
 
-## Deploy using GitHub Pages
-
-1. Push the complete project contents to a **public** GitHub repository, keeping `index.html` at the repository root.
-2. Open the repository's **Settings → Pages**.
-3. Under **Build and deployment**, choose **Deploy from a branch**.
-4. Select branch `main` and folder `/ (root)`, then save.
-5. Wait for GitHub Pages to publish the site.
-6. Open the published URL in a private/incognito browser window and test it without signing in.
-
-## CIN structure represented by the decoder
-
-| Segment | Length | Meaning |
+| Segment | Length | Description |
 |---|---:|---|
-| 1 | 1 | Listing indicator (`L` or `U`) |
+| 1 | 1 | Listing indicator (L or U) |
 | 2–6 | 5 | Industry / NIC code |
 | 7–8 | 2 | State or union-territory code |
 | 9–12 | 4 | Incorporation year |
 | 13–15 | 3 | Company-type / ownership code |
 | 16–21 | 6 | ROC registration number |
 
-Example from the task brief: `L17110MH1973PLC019786`.
+**Example:**
 
-## LLPIN structure represented by the validator
+`L17110MH1973PLC019786`
 
-The task brief's example format is `AAA-1234`: three alphabetic characters, a hyphen and four digits. The LLPIN decoder displays the series and serial segment only; it does not infer fields that are not encoded in the identifier.
+## LLPIN Structure
 
-## Reference material for format research
+The LLPIN format represented in this project is:
 
-The following official/public reference pages were used as starting points for researching the identifier formats and CIN segments. Re-check the current MCA guidance before relying on the result for legal or compliance decisions.
+`AAA-1234`
 
-- Ministry of Corporate Affairs (MCA), Find LLPIN: https://www.mca.gov.in/content/mca/global/en/mca/fo-llp-services/find-llpin.html
-- Ministry of Corporate Affairs (MCA), Find CIN: https://www.mca.gov.in/content/mca/global/en/mca/fo-llp-services/findCinFinalSingleCom.html
-- Ministry of Statistics and Programme Implementation (MoSPI), instruction document: https://mospi.gov.in/sites/default/files/publication_reports/Instruction.pdf
-- Directorate of Economics & Statistics, Delhi, Annual Survey of Industries instruction manual: https://des.delhi.gov.in/sites/default/files/DES/generic_multiple_files/asi_instruction_manual_1.pdf
-- MCA Central Data Management Facility metadata: https://www.mcacdm.nic.in/docs/metadata.pdf
+| Segment | Description |
+|---|---|
+| First three characters | Alphabetic series |
+| Fourth character | Hyphen |
+| Last four characters | Numeric serial segment |
 
-## AI conversation records required by the hackathon
+LLPIN does not encode a company's listing status, state or incorporation year. FileSure does not infer these fields.
 
-The organisers require the **complete, unedited AI conversations** used during this project. The `ai-chats/README.md` file explains where to place your real Markdown exports. This repository package intentionally does not contain fabricated or reconstructed chat transcripts. Add the original exports from the AI tools you actually used before submission, and provide the requested share links in the submission form.
+## Important Scope and Limitations
+
+**FileSure performs structural format validation and decoding only.**
+
+A format-valid CIN or LLPIN does not prove that the identifier exists in the Ministry of Corporate Affairs (MCA) registry.
+
+The application does not verify:
+- Actual company or LLP registration.
+- Current legal status.
+- Whether an entity is active or struck off.
+- Official MCA master data.
+
+For authoritative verification, users should consult the Ministry of Corporate Affairs.
+
+Some built-in code dictionaries may contain historical or legacy values. When an unfamiliar state or company-type code is encountered, the application reports a warning and preserves the code rather than automatically treating it as an invalid structure.
+
+## Technology Stack
+
+- **HTML5** — Application structure.
+- **CSS3** — Styling and responsive layout.
+- **JavaScript** — Validation, decoding and application functionality.
+- **Node.js** — Automated test execution.
+- **Git and GitHub** — Version control and source-code hosting.
+- **GitHub Pages** — Website deployment.
+
+## Project Structure
+
+```text
+FileSure-CIN-LLPIN-Checker/
+│
+├── index.html
+├── README.md
+├── .gitignore
+├── package.json
+│
+├── css/
+│   └── style.css
+│
+├── js/
+│   ├── cin-validator.js
+│   ├── llpin-validator.js
+│   ├── decoder.js
+│   └── main.js
+│
+├── tests/
+│   └── validation.test.js
+│
+├── screenshots/
+│   ├── 01-homepage.png
+│   ├── 02-successful-validation.png
+│   ├── 03-invalid-validation.png
+│   └── 04-csv-export.png
+│
+└── ai-chats/
+    └── README.md
+```
+
+## Running the Project Locally
+
+### Prerequisites
+
+- A modern web browser.
+- Visual Studio Code (recommended).
+- Node.js 18 or later for automated testing.
+
+### Steps
+
+1. Clone or download the GitHub repository.
+2. Open the project folder in Visual Studio Code.
+3. Open `index.html` in a browser, or use the VS Code Live Server extension.
+4. Enter one CIN or LLPIN per line.
+5. Select **Check registration numbers** to view the results.
+
+No build process or dependency installation is required to run the website.
+
+## Running Automated Tests
+
+The project includes automated tests for CIN and LLPIN validation and decoding.
+
+Run the test suite using:
+
+```bash
+npm test
+```
+
+Alternatively:
+
+```bash
+node --test tests/validation.test.js
+```
+
+### Test Coverage
+
+The automated test
