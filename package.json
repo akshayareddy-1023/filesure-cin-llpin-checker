@@ -1,0 +1,12 @@
+{
+  "name": "filesure-cin-llpin-checker",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Browser-based bulk structural validator and decoder for Indian CINs and LLPINs.",
+  "scripts": {
+    "test": "node --test tests/validation.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

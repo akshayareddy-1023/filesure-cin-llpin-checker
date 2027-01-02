@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#10243a">
+    <meta name="description" content="Validate and decode the structure of Indian CIN and LLPIN registration identifiers in bulk.">
+    <title>FileSure | CIN &amp; LLPIN Checker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="navbar">
+        <a class="brand" href="#top" aria-label="FileSure home">
+            <span class="brand-icon" aria-hidden="true">F</span>
+            <span>FileSure</span>
+        </a>
+        <span class="nav-label">Corporate identity tools</span>
+    </header>
+
+    <main class="container" id="top">
+        <section class="hero">
+            <span class="eyebrow"><span class="eyebrow-dot"></span> INDIAN CORPORATE IDENTIFIERS</span>
+            <h1>Know what’s inside<br><span>a CIN or LLPIN.</span></h1>
+            <p>Validate registration-number formats and decode the information carried by each identifier — individually or in bulk.</p>
+            <div class="trust-points" aria-label="Product features">
+                <span><span aria-hidden="true">✓</span> Bulk checking</span>
+                <span><span aria-hidden="true">✓</span> Field-level errors</span>
+                <span><span aria-hidden="true">✓</span> CSV export</span>
+            </div>
+        </section>
+
+        <section class="checker-card" aria-labelledby="checkerTitle">
+            <div class="section-heading">
+                <div>
+                    <span class="step-label">REGISTRATION CHECKER</span>
+                    <h2 id="checkerTitle">Enter registration numbers</h2>
+                    <p>Paste one CIN or LLPIN per line. We’ll check each entry separately.</p>
+                </div>
+                <span class="input-tag">BULK CHECK</span>
+            </div>
+
+            <label for="registrationInput">Registration numbers</label>
+            <textarea id="registrationInput" placeholder="Paste your identifiers here…&#10;&#10;L17110MH1973PLC019786&#10;AAA-1234" rows="7" spellcheck="false" autocapitalize="characters" aria-describedby="inputHint inputMessage"></textarea>
+            <div class="input-footer">
+                <span id="lineCount" aria-live="polite">0 entries</span>
+                <button id="clearButton" class="text-button" type="button">Clear all</button>
+            </div>
+            <p id="inputHint" class="helper-text">Accepted formats: 21-character CIN and LLPIN in AAA-1234 format. Blank lines are ignored.</p>
+            <p id="inputMessage" class="input-message" role="alert"></p>
+            <div class="action-row">
+                <button id="checkButton" class="primary-button" type="button">Check registration numbers <span aria-hidden="true">→</span></button>
+                <button id="sampleButton" class="secondary-button" type="button">Load sample</button>
+            </div>
+            <p class="privacy-note"><span aria-hidden="true">⌑</span> Your entries are processed locally in this browser. No account is required.</p>
+        </section>
+
+        <section id="resultsSection" class="results-section" hidden aria-labelledby="resultsTitle">
+            <div class="results-topline">
+                <div>
+                    <span class="step-label">YOUR REPORT</span>
+                    <h2 id="resultsTitle">Validation results</h2>
+                    <p class="results-subtitle">A format check is not an MCA registration or active-status confirmation.</p>
+                </div>
+                <button id="exportButton" class="export-button" type="button" disabled><span aria-hidden="true">↓</span> Download CSV</button>
+            </div>
+            <div id="summary" class="summary-grid" aria-live="polite"></div>
+            <div class="results-toolbar">
+                <label class="search-field" for="resultSearch"><span aria-hidden="true">⌕</span><input id="resultSearch" type="search" placeholder="Search identifiers or decoded details"></label>
+                <label class="filter-field" for="resultFilter"><span class="visually-hidden">Filter results</span><select id="resultFilter"><option value="all">All results</option><option value="valid">Format valid</option><option value="invalid">Invalid</option></select></label>
+            </div>
+            <p id="resultCount" class="result-count" aria-live="polite"></p>
+            <div id="results" class="results-list"></div>
+            <nav id="pagination" class="pagination" aria-label="Result pages" hidden>
+                <button id="previousPage" class="page-button" type="button">← Previous</button>
+                <span id="pageLabel" class="page-label" aria-live="polite"></span>
+                <button id="nextPage" class="page-button" type="button">Next →</button>
+            </nav>
+        </section>
+
+        <section class="information" aria-labelledby="infoTitle">
+            <div class="information-heading">
+                <span class="step-label">UNDERSTANDING THE RESULT</span>
+                <h2 id="infoTitle">What does an identifier tell you?</h2>
+                <p>CIN and LLPIN carry different information. The checker only displays fields encoded in the identifier.</p>
+            </div>
+            <div class="info-grid">
+                <article class="info-card"><span class="info-icon" aria-hidden="true">01</span><h3>Company identification</h3><p>A CIN contains listing status, industry code, state code, incorporation year, company-type code and ROC registration number.</p></article>
+                <article class="info-card"><span class="info-icon" aria-hidden="true">02</span><h3>LLP identification</h3><p>An LLPIN identifies a limited liability partnership. It does not encode a listing status, state or incorporation year.</p></article>
+                <article class="info-card"><span class="info-icon" aria-hidden="true">03</span><h3>Clear validation</h3><p>Invalid entries show the specific field or character rule that needs attention, rather than a generic error alone.</p></article>
+            </div>
+        </section>
+
+        <aside class="disclaimer"><strong>Important:</strong> This tool validates identifier structure and decodes embedded fields. It does not confirm that an identifier exists in MCA records, nor does it verify the entity’s current legal status.</aside>
+    </main>
+
+    <footer>
+        <div class="footer-inner"><span class="footer-brand">FileSure</span><span>Corporate identification, made clearer.</span></div>
+    </footer>
+
+    <script src="js/cin-validator.js"></script>
+    <script src="js/llpin-validator.js"></script>
+    <script src="js/decoder.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
